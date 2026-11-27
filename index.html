@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee5d7">
+<title>three years, a million memories — fandy &amp; riska</title>
+<style>
+:root{--paper:#f4ecdf;--paper2:#e9dcc9;--ink:#59483b;--muted:#8b7866;--rose:#ad756b;--line:#d7c6b1;--white:#fffdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e6dccf;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button{font:inherit;color:inherit}
+.shell{min-height:100svh;display:grid;place-items:center;padding:14px}
+.book{width:min(100%,480px);min-height:min(900px,calc(100svh - 28px));background:var(--paper);position:relative;overflow:hidden;border:1px solid #d9cbb9;box-shadow:0 18px 60px #65513b25}
+.book:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+.slide{display:none;min-height:min(900px,calc(100svh - 28px));padding:32px 23px 112px;position:relative;animation:appear .65s ease}
+.slide.active{display:flex;flex-direction:column}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--muted);text-align:center}
+h1,h2,p{margin-top:0}
+h1{font-size:clamp(36px,9vw,49px);font-weight:normal;line-height:1.06;text-align:center;margin:17px 0 12px}
+h2{font-size:34px;font-weight:normal;line-height:1.08;text-align:center;margin:13px 0}
+.sub{font-size:14px;line-height:1.75;color:var(--muted);text-align:center;max-width:330px;margin:0 auto}
+.cover{margin:auto auto 8px;width:100%;max-width:350px;text-align:center}
+.stamp{font:10px Arial,sans-serif;letter-spacing:2px;color:var(--rose);text-align:center;margin:13px 0}
+.envelope{width:220px;height:150px;margin:24px auto 17px;position:relative;border:1px solid #bda88f;background:#e6d4bd;cursor:pointer;box-shadow:0 9px 22px #59483b20;transition:transform .3s}
+.envelope:hover{transform:translateY(-4px) rotate(-1deg)}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#c9b397 50%,transparent 51%),linear-gradient(215deg,transparent 49%,#d4c0a5 50%,transparent 51%)}
+.flap{position:absolute;inset:0 0 auto;height:78px;background:#d9c4a8;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:2}
+.seal{position:absolute;z-index:3;left:calc(50% - 17px);top:59px;width:34px;height:34px;border-radius:50%;background:#a96f62;color:#f8eee2;display:grid;place-items:center;font-size:17px;transition:.3s}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0}
+.tap{font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.intro-note{background:#fbf7ef;border:1px solid var(--line);padding:18px;box-shadow:0 5px 18px #59483b12;transform:rotate(-1deg);margin:16px auto 0;max-width:340px;animation:appear .7s ease}
+.intro-note p{font-size:15px;line-height:1.75;text-align:center;margin:0}
+.intro-note[hidden]{display:none}
+.hero-photo{width:104px;height:130px;object-fit:cover;padding:6px 6px 17px;background:#fffdf8;box-shadow:0 5px 16px #59483b22;transform:rotate(3deg);margin:12px auto 0}
+.tiny{font:10px Arial,sans-serif;color:var(--muted);text-align:center;margin-top:10px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:13px 14px;margin:20px 3px 18px}
+.polaroid{margin:0;background:#fffdf8;padding:8px 8px 24px;box-shadow:0 5px 15px #59483b20;transform:rotate(-2deg)}
+.polaroid:nth-child(even){transform:rotate(2deg);margin-top:18px}
+.polaroid img{width:100%;height:185px;object-fit:cover;display:block;background:#e4d8c8}
+.polaroid figcaption{font-size:12px;text-align:center;margin-top:9px;color:#796858;font-style:italic}
+.memory-line{font-size:15px;line-height:1.75;text-align:center;color:#796858;margin:0 auto;max-width:340px}
+.letter{background:#fbf7ef;border:1px solid var(--line);padding:20px 19px;margin:18px 0 0;box-shadow:0 5px 18px #59483b12}
+.letter p{font-size:14px;line-height:1.85;margin:0 0 12px}
+.letter p:last-child{margin-bottom:0}
+.signature{text-align:right;font-style:italic;color:var(--rose);margin-top:13px;line-height:1.7}
+.date{text-align:center;font:10px Arial,sans-serif;letter-spacing:2px;color:var(--muted);margin-top:18px}
+.controls{position:absolute;bottom:0;left:0;right:0;padding:14px 17px 17px;background:linear-gradient(transparent,var(--paper) 25%);z-index:5}
+.music{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.music button,.nav button{border:1px solid var(--line);background:#f8f2e9;padding:10px 14px;border-radius:30px;font:10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.track{font:9px Arial,sans-serif;letter-spacing:1px;color:var(--muted)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nav button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px}
+.dot{width:5px;height:5px;border-radius:50%;background:#d4c3ae}
+.dot.on{background:#a8796c;width:17px;border-radius:5px}
+@media(max-height:760px){.slide{padding-top:23px}.polaroid img{height:145px}.gallery{margin-top:13px}.letter{padding:15px;margin-top:12px}}
+@media(min-width:700px){.shell{padding:24px}}
+</style>
+</head>
+<body>
+<div class="shell"><main class="book">
+<section class="slide active" id="s1">
+  <div class="eyebrow">a small memory for you</div>
+  <div class="cover">
+    <div class="stamp">28 NOVEMBER 2023 — 28 NOVEMBER 2026</div>
+    <h1>three years,<br>a million memories</h1>
+    <p class="sub">a short letter to someone who has become a valuable part of my life story.</p>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Buka suratnya">
+      <div class="flap"></div><div class="seal">♡</div>
+    </div>
+    <div class="tap" id="tapText">ketuk amplopnya untuk membuka</div>
+    <img class="hero-photo" src="assets/foto-3.jpg" alt="Riska" id="heroPhoto" hidden>
+    <div class="intro-note" id="introNote" hidden>
+      <p>haloo, sayangg 👋🏻🤍🤭
+      <br>pandii bikin tempat kecil ini khusus buat kamu. mungkin isinya sederhana, tapi ada banyak hal yg pengen pandi sampaikan lewat setiap foto dan tulisan di dalamnya. bukanya pelan-pelan yaa. dan semoga kamu suka. 🤍</p>
+      <div class="stamp">from pandi to you♡</div>
+    </div>
+  </div>
+  <div class="tiny">cerita yg dimulai pada 28.11.2023</div>
+</section>
+
+<section class="slide" id="s2">
+  <div class="eyebrow">bagian kedua · potongan kenangan</div>
+  <h2>three years<br>with you</h2>
+  <p class="sub">ada momen yg akhirnya menjadi kenangan, dan ada seseorang yg kehadirannya selalu punya tempat tersendiri.</p>
+  <div class="gallery"><figure class="polaroid"><img src="assets/foto-1.jpg" alt="Foto Riska" loading="lazy"><figcaption>senyum yg selalu diingat</figcaption></figure>
+<figure class="polaroid"><img src="assets/foto-2.jpg" alt="Foto Riska" loading="lazy"><figcaption>satu dari banyak cerita</figcaption></figure>
+<figure class="polaroid"><img src="assets/foto-3.jpg" alt="Foto Riska" loading="lazy"><figcaption>senyum kesukaan pandii</figcaption></figure>
+<figure class="polaroid"><img src="assets/foto-4.jpg" alt="Foto Riska" loading="lazy"><figcaption>momen sederhana yg berharga</figcaption></figure>
+<figure class="polaroid"><img src="assets/foto-5.jpg" alt="Foto Riska" loading="lazy"><figcaption>tetap jadi diri sendiri</figcaption></figure>
+<figure class="polaroid"><img src="assets/foto-6.jpg" alt="Foto Riska" loading="lazy"><figcaption>kenangan yg hangat</figcaption></figure>
+<figure class="polaroid"><img src="assets/foto-7.jpg" alt="Foto Riska" loading="lazy"><figcaption>bagian manis dari cerita ini</figcaption></figure></div>
+  <p class="memory-line">tiga tahun mungkin terdengar seperti hitungan waktu. tapi buat pandi, tiga tahun ini tersusun dari banyak hal kecil: obrolan biasa, tawa, cerita, perhatian, dan momen-momen yg mungkin terlihat biasa, tetapi selalu punya arti.</p>
+  <div class="date">NOVEMBER 2023 — NOVEMBER 2026</div>
+</section>
+
+<section class="slide" id="s3">
+  <div class="eyebrow">halaman terakhir · bukan akhir cerita</div>
+  <h2>thank you<br>for sticking around</h2>
+  <div class="letter">
+    <p>haloo, sayangg.</p>
+    <p>ngga kerasa yaa, ternyata kita udah sampai di hari ini. tepat tiga tahun sejak 28 November 2023, hari ketika cerita kita dimulai. rasanya masih banyak hal yang pengen pandi ceritain, tapi kadang kata-kata juga ngga cukup buat menjelaskan betapa berartinya perjalanan ini.</p>
+    <p>selama tiga tahun ini, kita udah melewati banyak hal. ada hari-hari yg dipenuhi tawa, ada obrolan yg bikin senang, ada momen kecil yg mungkin kelihatannya biasa aja, tapi ternyata jadi kenangan yg pandi simpan baik-baik. ada juga hari ketika keadaan ngga berjalan seperti yg kita harapkan. dari semuanya, pandi belajar kalau sebuah hubungan bukan cuma tentang menikmati hari-hari yg mudah, tetapi juga tentang belajar memahami satu sama lain.</p>
+    <p>terima kasih yaa sayangg.. udah hadir dan menjadi bagian dari tiga tahun perjalanan pandi. terima kasih untuk perhatian kamu, untuk waktu yg kamu luangkan, untuk cerita-cerita yg kamu bagi, untuk tawa yg pernah kita ciptakan, dan untuk hal-hal kecil yg mungkin kamu sendiri ngga sadar kalau semuanya berarti buat pandi.</p>
+    <p>terima kasih juga karna sudah berusaha sejauh ini. pandi tahu kita sama-sama masih belajar. pandi juga masih punya banyak kekurangan dan belum selalu bisa memahami semuanya dengan baik. tapi pandi mau terus belajar menjadi seseorang yg lebih baik dalam mendengarkan, mengerti, dan menghargai kamu. pandi ngga berharap kita harus selalu sempurna. pandi cuma berharap kita bisa terus saling jujur, saling menghargai, dan ngga berhenti berusaha memahami perasaan satu sama lain.</p>
+    <p>kalau suatu hari nanti kita melihat kembali halaman-halaman cerita ini, semoga yg paling kita ingat bukan hanya berapa lama kita bersama, tetapi juga betapa banyak hal baik yg pernah kita bagi. semoga masih ada banyak foto yg bisa kita simpan, banyak cerita yg bisa kita kenang, banyak tawa yg bisa kita bagi, dan banyak hal sederhana yg nantinya terasa istimewa.</p>
+    <p>happy third anniversary, sayangg.🤍 terimakasih udah menjadi riska yg pandi kenal, dengan segala hal baik dan proses yg sedang kamu jalani. semoga kamu selalu diberi kebahagiaan, kesehatan, dan banyak alasan untuk tersenyum. apa pun yg sedang kita usahakan ke depannya, semoga kita bisa menjalaninya dengan hati yg lebih tenang dan saling menjaga dengan cara yg baik.</p>
+    <p>sekali lagi, terima kasih untuk tiga tahun ini yaa sayangg.. pandii bersyukur karna pernah dan masih bisa berbagi cerita sama kamu. semoga ini bukan cuma tentang merayakan tiga tahun yg sudah lewat, tapi juga tentang menyambut cerita-cerita baik yg masih menunggu di depan. amin yaa Allah🤲🏻🤍</p>
+    <div class="signature">dari pandi,<br>untuk riska yg selalu punya tempat di cerita ini. ♡</div>
+  </div>
+  <div class="date">28.11.2023 — 28.11.2026 · FANDY &amp; RISKA</div>
+</section>
+
+<div class="controls">
+  <div class="music">
+    <button id="playBtn" type="button">▶ putar lagu kita</button>
+    <span class="track">THANK YOU FOR STAYING · FANDY &amp; RISKA</span>
+    <audio id="song" preload="none" loop src="assets/lagu-anniversary.mp3"></audio>
+  </div>
+  <div class="nav">
+    <button id="prev" type="button" disabled>← sebelumnya</button>
+    <div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
+    <button id="next" type="button">selanjutnya →</button>
+  </div>
+  <div class="tiny" style="letter-spacing:2px;margin-top:11px">FANDY &amp; RISKA · 28 NOVEMBER 2026</div>
+</div>
+</main></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dot')];
+let current=0,opened=false;
+const prev=document.getElementById('prev'),next=document.getElementById('next');
+function show(n){current=Math.max(0,Math.min(2,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('on',i===current));prev.disabled=current===0;next.disabled=current===2;next.textContent=current===2?'Selesai ♡':'Selanjutnya →';}
+prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));
+const env=document.getElementById('envelope');
+async function openLetter(){if(opened)return;opened=true;env.classList.add('open');document.getElementById('introNote').hidden=false;document.getElementById('heroPhoto').hidden=false;document.getElementById('tapText').textContent='Suratnya sudah terbuka';const audio=document.getElementById('song');try{await audio.play();document.getElementById('playBtn').textContent='Ⅱ Jeda lagu';}catch(e){/* Music can be started with the player button if browser blocks it. */}}
+env.addEventListener('click',openLetter);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+const audio=document.getElementById('song'),play=document.getElementById('playBtn');
+play.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();play.textContent='Ⅱ Jeda lagu';}catch(e){play.textContent='Coba putar lagi';}}else{audio.pause();play.textContent='▶ putar lagu kita';}});
+audio.addEventListener('pause',()=>{if(!audio.ended)play.textContent='▶ putar lagu kita';});
+</script>
+</body></html>
